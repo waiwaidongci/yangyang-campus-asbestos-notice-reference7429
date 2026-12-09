@@ -1,0 +1,469 @@
+[
+  {
+    "action": "open-evidence-shelf",
+    "data": {
+      "shelf": "reading-room",
+      "clock": 10
+    },
+    "expect": {
+      "clock": 10
+    }
+  },
+  {
+    "action": "register-audience",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "expected_epoch": 0,
+      "expires": 80,
+      "role": "editor",
+      "channels": [
+        "public-notice"
+      ],
+      "scopes": [
+        "published"
+      ],
+      "sponsor": "none"
+    },
+    "expect": {
+      "epoch": 1
+    }
+  },
+  {
+    "action": "stage-campus-public-notices",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "morning-edition",
+      "expected_generation": 0,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-1",
+          "record": {
+            "heading": "北园连廊第 28 号公开告示",
+            "quotation": "松岚北园 206 连廊自 650 小时起停止公众通行，公告窗口到 702 小时。",
+            "campus": "songlan",
+            "building": "north-learning",
+            "aliases": [
+              "北园 学习楼",
+              "北园 教学楼"
+            ],
+            "zone_id": "north-hall-206",
+            "zones": [
+              "连廊 206",
+              "206 corridor"
+            ],
+            "window": [
+              650,
+              702
+            ],
+            "kind": "announcement",
+            "notice_number": 28
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-2",
+          "record": {
+            "heading": "203 连廊引导说明",
+            "quotation": "203 连廊告示单独编号，与 206 连廊分开登载。",
+            "campus": "songlan",
+            "building": "north-learning",
+            "aliases": [
+              "北园 学习楼",
+              "北园 教学楼"
+            ],
+            "zone_id": "north-hall-203",
+            "zones": [
+              "连廊 203"
+            ],
+            "window": [
+              650,
+              702
+            ],
+            "kind": "announcement",
+            "notice_number": 32
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "damaged-import",
+          "record": {
+            "heading": "北园连廊第 28 号公开告示",
+            "quotation": "松岚北园 206 连廊自 650 小时起停止公众通行，公告窗口到 702 小时。",
+            "campus": "songlan",
+            "building": "north-learning",
+            "aliases": [
+              "北园 学习楼",
+              "北园 教学楼"
+            ],
+            "zone_id": "north-hall-206",
+            "zones": [
+              "---"
+            ],
+            "window": [
+              650,
+              702
+            ],
+            "kind": "announcement",
+            "notice_number": 28
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 2,
+      "rejected": [
+        {
+          "row": 3,
+          "reason": "invalid_change"
+        }
+      ]
+    }
+  },
+  {
+    "action": "stage-campus-public-notices",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "morning-edition",
+      "expected_generation": 0,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-1",
+          "record": {
+            "heading": "北园连廊第 28 号公开告示",
+            "quotation": "松岚北园 206 连廊自 650 小时起停止公众通行，公告窗口到 702 小时。",
+            "campus": "songlan",
+            "building": "north-learning",
+            "aliases": [
+              "北园 学习楼",
+              "北园 教学楼"
+            ],
+            "zone_id": "north-hall-206",
+            "zones": [
+              "连廊 206",
+              "206 corridor"
+            ],
+            "window": [
+              650,
+              702
+            ],
+            "kind": "announcement",
+            "notice_number": 28
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-2",
+          "record": {
+            "heading": "203 连廊引导说明",
+            "quotation": "203 连廊告示单独编号，与 206 连廊分开登载。",
+            "campus": "songlan",
+            "building": "north-learning",
+            "aliases": [
+              "北园 学习楼",
+              "北园 教学楼"
+            ],
+            "zone_id": "north-hall-203",
+            "zones": [
+              "连廊 203"
+            ],
+            "window": [
+              650,
+              702
+            ],
+            "kind": "announcement",
+            "notice_number": 32
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "damaged-import",
+          "record": {
+            "heading": "北园连廊第 28 号公开告示",
+            "quotation": "松岚北园 206 连廊自 650 小时起停止公众通行，公告窗口到 702 小时。",
+            "campus": "songlan",
+            "building": "north-learning",
+            "aliases": [
+              "北园 学习楼",
+              "北园 教学楼"
+            ],
+            "zone_id": "north-hall-206",
+            "zones": [
+              "---"
+            ],
+            "window": [
+              650,
+              702
+            ],
+            "kind": "announcement",
+            "notice_number": 28
+          }
+        }
+      ]
+    },
+    "expect": {
+      "replayed": true
+    }
+  },
+  {
+    "action": "publish-campus-notice-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "morning-edition",
+      "expected_generation": 0
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "locate-closure-notice",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "public-notice",
+      "query": {
+        "words": "北园 连廊 公告",
+        "campus": "songlan",
+        "building_hint": "北园 学习楼",
+        "zone_hint": "连廊 206",
+        "visit_hour": 670
+      }
+    },
+    "expect": {
+      "decision": {
+        "state": "closure_notice_found",
+        "issuable": true,
+        "building": "north-learning",
+        "zone": "north-hall-206",
+        "confidence": 100,
+        "notice": 28,
+        "window": [
+          650,
+          702
+        ]
+      },
+      "edition": "morning-edition"
+    }
+  },
+  {
+    "action": "open-campus-notice-file",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "public-notice",
+      "query": {
+        "words": "北园 连廊 公告",
+        "campus": "songlan",
+        "building_hint": "北园 学习楼",
+        "zone_hint": "连廊 206",
+        "visit_hour": 670
+      },
+      "file": "counter-question-12"
+    },
+    "expect": {
+      "turn": 1,
+      "decision": {
+        "state": "closure_notice_found",
+        "issuable": true,
+        "building": "north-learning",
+        "zone": "north-hall-206",
+        "confidence": 100,
+        "notice": 28,
+        "window": [
+          650,
+          702
+        ]
+      }
+    }
+  },
+  {
+    "action": "prepare-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "receipt-12",
+      "turn": 1
+    },
+    "expect": {
+      "status": "pending"
+    }
+  },
+  {
+    "action": "issue-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "receipt-12"
+    },
+    "expect": {
+      "status": "issued"
+    }
+  },
+  {
+    "action": "stage-campus-public-notices",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "afternoon-edition",
+      "expected_generation": 1,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "correction-slip",
+          "record": {
+            "heading": "北园连廊第 28 号公开告示",
+            "quotation": "31 号更正：北园原 206 连廊归求知楼东侧连桥，公众停用窗口调整到 686–744 小时。",
+            "campus": "songlan",
+            "building": "north-learning",
+            "aliases": [
+              "求知楼"
+            ],
+            "zone_id": "north-hall-206",
+            "zones": [
+              "东侧连桥 206"
+            ],
+            "window": [
+              686,
+              744
+            ],
+            "kind": "schedule-correction",
+            "notice_number": 31
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 1
+    }
+  },
+  {
+    "action": "locate-closure-notice",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "public-notice",
+      "query": {
+        "words": "北园 连廊 公告",
+        "campus": "songlan",
+        "building_hint": "北园 学习楼",
+        "zone_hint": "连廊 206",
+        "visit_hour": 670
+      }
+    },
+    "expect": {
+      "decision": {
+        "state": "closure_notice_found",
+        "issuable": true,
+        "building": "north-learning",
+        "zone": "north-hall-206",
+        "confidence": 100,
+        "notice": 28,
+        "window": [
+          650,
+          702
+        ]
+      },
+      "generation": 1
+    }
+  },
+  {
+    "action": "publish-campus-notice-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "afternoon-edition",
+      "expected_generation": 1
+    },
+    "expect": {
+      "generation": 2
+    }
+  },
+  {
+    "action": "read-current-evidence",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "turn": 1
+    },
+    "expect": {
+      "changed": true,
+      "decision": {
+        "state": "outside_posted_window",
+        "issuable": true,
+        "building": "north-learning",
+        "zone": "north-hall-206",
+        "confidence": 100,
+        "notice": 31,
+        "window": [
+          686,
+          744
+        ]
+      }
+    }
+  },
+  {
+    "action": "issue-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "receipt-12"
+    },
+    "error": 410
+  },
+  {
+    "action": "refine-evidence-question",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "expected_turn": 1,
+      "change": {
+        "visit_hour": 720
+      }
+    },
+    "expect": {
+      "turn": 2
+    }
+  },
+  {
+    "action": "revoke-audience",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "expected_epoch": 1
+    },
+    "expect": {
+      "epoch": 2
+    }
+  },
+  {
+    "action": "read-current-evidence",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "turn": 1
+    },
+    "error": 403
+  }
+]

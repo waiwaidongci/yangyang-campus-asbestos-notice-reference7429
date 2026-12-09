@@ -1,0 +1,262 @@
+@base = http://127.0.0.1:19817
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Expected HTTP 200
+POST {{base}}/v1/actions/open-evidence-shelf
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "clock": 10
+}
+
+###
+
+# 2. Expected HTTP 200
+POST {{base}}/v1/actions/register-audience
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "actor": "lead-reader",
+  "expected_epoch": 0,
+  "expires": 80,
+  "role": "editor",
+  "channels": [
+    "public-notice"
+  ],
+  "scopes": [
+    "published"
+  ],
+  "sponsor": "none"
+}
+
+###
+
+# 3. Expected HTTP 200
+POST {{base}}/v1/actions/stage-campus-public-notices
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "edition": "morning-edition",
+  "expected_generation": 0,
+  "rows": [
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-1",
+      "record": {
+        "heading": "北园连廊第 28 号公开告示",
+        "quotation": "松岚北园 206 连廊自 650 小时起停止公众通行，公告窗口到 702 小时。",
+        "campus": "songlan",
+        "building": "north-learning",
+        "aliases": [
+          "北园 学习楼",
+          "北园 教学楼"
+        ],
+        "zone_id": "north-hall-206",
+        "zones": [
+          "连廊 206",
+          "206 corridor"
+        ],
+        "window": [
+          650,
+          702
+        ],
+        "kind": "announcement",
+        "notice_number": 28
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-2",
+      "record": {
+        "heading": "203 连廊引导说明",
+        "quotation": "203 连廊告示单独编号，与 206 连廊分开登载。",
+        "campus": "songlan",
+        "building": "north-learning",
+        "aliases": [
+          "北园 学习楼",
+          "北园 教学楼"
+        ],
+        "zone_id": "north-hall-203",
+        "zones": [
+          "连廊 203"
+        ],
+        "window": [
+          650,
+          702
+        ],
+        "kind": "announcement",
+        "notice_number": 32
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "damaged-import",
+      "record": {
+        "heading": "北园连廊第 28 号公开告示",
+        "quotation": "松岚北园 206 连廊自 650 小时起停止公众通行，公告窗口到 702 小时。",
+        "campus": "songlan",
+        "building": "north-learning",
+        "aliases": [
+          "北园 学习楼",
+          "北园 教学楼"
+        ],
+        "zone_id": "north-hall-206",
+        "zones": [
+          "---"
+        ],
+        "window": [
+          650,
+          702
+        ],
+        "kind": "announcement",
+        "notice_number": 28
+      }
+    }
+  ]
+}
+
+###
+
+# 4. Expected HTTP 200
+POST {{base}}/v1/actions/stage-campus-public-notices
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "edition": "morning-edition",
+  "expected_generation": 0,
+  "rows": [
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-1",
+      "record": {
+        "heading": "北园连廊第 28 号公开告示",
+        "quotation": "松岚北园 206 连廊自 650 小时起停止公众通行，公告窗口到 702 小时。",
+        "campus": "songlan",
+        "building": "north-learning",
+        "aliases": [
+          "北园 学习楼",
+          "北园 教学楼"
+        ],
+        "zone_id": "north-hall-206",
+        "zones": [
+          "连廊 206",
+          "206 corridor"
+        ],
+        "window": [
+          650,
+          702
+        ],
+        "kind": "announcement",
+        "notice_number": 28
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-2",
+      "record": {
+        "heading": "203 连廊引导说明",
+        "quotation": "203 连廊告示单独编号，与 206 连廊分开登载。",
+        "campus": "songlan",
+        "building": "north-learning",
+        "aliases": [
+          "北园 学习楼",
+          "北园 教学楼"
+        ],
+        "zone_id": "north-hall-203",
+        "zones": [
+          "连廊 203"
+        ],
+        "window": [
+          650,
+          702
+        ],
+        "kind": "announcement",
+        "notice_number": 32
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "damaged-import",
+      "record": {
+        "heading": "北园连廊第 28 号公开告示",
+        "quotation": "松岚北园 206 连廊自 650 小时起停止公众通行，公告窗口到 702 小时。",
+        "campus": "songlan",
+        "building": "north-learning",
+        "aliases": [
+          "北园 学习楼",
+          "北园 教学楼"
+        ],
+        "zone_id": "north-hall-206",
+        "zones": [
+          "---"
+        ],
+        "window": [
+          650,
+          702
+        ],
+        "kind": "announcement",
+        "notice_number": 28
+      }
+    }
+  ]
+}
+
+###
+
+# 5. Expected HTTP 200
+POST {{base}}/v1/actions/publish-campus-notice-edition
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "edition": "morning-edition",
+  "expected_generation": 0
+}
+
+###
+
+# 6. Expected HTTP 200
+POST {{base}}/v1/actions/locate-closure-notice
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "actor": "lead-reader",
+  "channel": "public-notice",
+  "query": {
+    "words": "北园 连廊 公告",
+    "campus": "songlan",
+    "building_hint": "北园 学习楼",
+    "zone_hint": "连廊 206",
+    "visit_hour": 670
+  }
+}
