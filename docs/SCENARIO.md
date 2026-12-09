@@ -21,3 +21,16 @@
 | 15 | `refine-evidence-question` | `turn` |
 | 16 | `revoke-audience` | `epoch` |
 | 17 | `read-current-evidence` | HTTP 403 |
+
+## 告示使用账与月末保留
+
+在既有资料架状态上另做三个动作即可观察使用账：
+
+| 步骤 | 动作 | 核对字段或状态 |
+| --- | --- | --- |
+| A | `locate-closure-notice`，再 `record-notice-usage` | `status=counted`，`counted` 每份原文一条 |
+| B | 用同一 `query` 与 `proof` 再 `record-notice-usage` | `status=already_counted`，`counted` 为空，不会抬高热度 |
+| C | `settle-notice-retention` | `retained`（最多 12）、`withdrawn`、`since` |
+| D | `inspect-notice-usage` | 按 `question` 列出所引告示，按 `document`/`digest` 汇总核实次数 |
+
+发布更正版后再核实同一问句，只会给新版告示记一次；旧答复的使用记录保留在原修订上。

@@ -39,6 +39,10 @@ class Storage:
         db.row_factory = sqlite3.Row
         try:
             db.execute("PRAGMA foreign_keys=ON")
+            # WAL with normal durability still survives application crashes; it
+            # can only lose the last commit on a power failure.  The default
+            # FULL fsync per write transaction dominates concurrent latency.
+            db.execute("PRAGMA synchronous=NORMAL")
             yield db
         finally:
             db.close()

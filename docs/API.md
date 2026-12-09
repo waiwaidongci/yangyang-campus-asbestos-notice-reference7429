@@ -13,3 +13,7 @@ POST 请求使用 application/json 和固定 Content-Length，最多 256 KiB。�
 
 只有明确声明可重放的动作才使用 Idempotency-Key。业务读取始终重新读取状态或权限。
 审计接口只返回动作、时间和输入摘要。
+
+`record-notice-usage` 会重新核对证明与权限后才登记，重复问句返回 `already_counted`。
+`settle-notice-retention` 与 `inspect-notice-usage` 是幂等读取/结算入口，调用方按
+`question` 与 `document`/`digest` 核对保留与撤下结果。

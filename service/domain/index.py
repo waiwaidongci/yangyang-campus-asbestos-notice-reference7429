@@ -66,10 +66,20 @@ def _lexical_scores(db, shelf, candidates, query_text):
     return {key: round(value, 8) for key, value in result.items()}
 
 
+def withdrawn_revisions(db, shelf):
+    """Current revisions removed by the month-end retention settlement."""
+    return {(row["document"], row["digest"]) for row in db.execute(
+        "SELECT document, digest FROM notice_retention WHERE shelf=? AND status='withdrawn'",
+        (shelf["id"],))}
+
+
 def candidates(db, shelf, reader, query):
     visible, redacted = [], False
+    dropped = withdrawn_revisions(db, shelf)
     scored = []
     for row in _documents(db, shelf):
+        if (row["document"], row["digest"]) in dropped:
+            continue
         record = dict(row) | {"payload": json.loads(row["record"])}
         weight = decisions.relevance(query, record["payload"], shelf["clock"])
         if weight is not None:

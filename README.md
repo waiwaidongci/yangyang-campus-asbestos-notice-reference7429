@@ -48,6 +48,7 @@ service/             业务服务包
     index.py           Retrieve snapshot-local evidence and produce extractive, reader-bound proofs.
     releases.py        Stage immutable source snapshots and cut over atomically to a reviewed edition.
     workflow.py        Wire each guide's actions through the same transactional operator interface.
+    usage.py           Count verified notice usage once per question and settle monthly retention.
 tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
 fixtures/            演示步骤及可复用业务示例输入
 docs/                API、运维与业务操作步骤
